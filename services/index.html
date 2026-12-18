@@ -28,6 +28,7 @@ summary:hover .t,details[open] .t{color:#7A1FD1}
 @keyframes wind{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
 .mark path{animation:wind 1.6s cubic-bezier(.6,0,.2,1)}
 @media (prefers-reduced-motion:reduce){.mark path{animation:none}}
+@media (min-width:700px){.topbar{position:sticky;top:0;z-index:50}html{scroll-padding-top:100px}.topbar.up{box-shadow:0 6px 24px rgba(36,16,74,.18)}}
 </style>
 </head>
 <body style="font-family: 'Familjen Grotesk', system-ui, sans-serif; color: #24104A; background: #F7F2FF">

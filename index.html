@@ -36,16 +36,18 @@ summary:hover .t,details[open] .t{color:#7A1FD1}
 @keyframes wind{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
 .mark path{animation:wind 1.6s cubic-bezier(.6,0,.2,1)}
 @media (prefers-reduced-motion:reduce){.mark path{animation:none}}
+@media (min-width:700px){.topbar{position:sticky;top:0;z-index:50}html{scroll-padding-top:100px}.topbar.up{box-shadow:0 6px 24px rgba(36,16,74,.18)}}
 </style>
 </head>
 <body>
 <div style="font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; color: #24104A; background: #FFFFFF; font-size: 18px; overflow-x: clip">
-<div class="dark" style="background: #5A1BC0; color: #FFFFFF; overflow: hidden; position: relative">
-<header style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; padding: 28px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<div class="topbar dark" style="background: #5A1BC0; color: #FFFFFF; transition: box-shadow .2s"><header style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; padding: 16px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
 <a href="#top" aria-label="The Purple Tornado, home"><img src="images/logo.png" alt="The Purple Tornado" style="display: block; width: 168px; height: auto"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 18px"><a href="#work" style="padding: 10px 0; text-decoration: none">Work</a><a href="#services" style="padding: 10px 0; text-decoration: none">Services</a><a href="#museum" style="padding: 10px 0; text-decoration: none">Museum</a><a href="#about" style="padding: 10px 0; text-decoration: none">About</a><a href="#contact" style="padding: 10px 0; text-decoration: none">Contact</a></nav>
-</header>
-<div id="top" class="hero" style="max-width: 1200px; margin: 0 auto; padding: clamp(16px, 3vw, 44px) clamp(20px, 5vw, 64px) clamp(40px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; gap: 56px 40px">
+</header></div>
+<div class="dark" style="background: #5A1BC0; color: #FFFFFF; overflow: hidden; position: relative">
+
+<div id="top" class="hero" style="max-width: 1200px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 64px) clamp(40px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; gap: 56px 40px">
 <div style="flex: 1 1 560px; min-width: 0; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 32px; align-items: flex-start">
 <h1 class="h1" aria-label="We help leaders make confident decisions about the future" style="margin: 0; font-size: clamp(36px, 4.7vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em"><span aria-hidden="true">We help leaders<br>make <span class="rot"><span style="color: #8CF5BC; animation-delay: -0.5s">confident</span><span style="color: #7FDCFF; animation-delay: 2.5s">informed</span><span style="color: #E3C4FF; animation-delay: 5.5s">empowered</span><span style="color: #E6F77E; animation-delay: 8.5s">human centric</span></span><br>decisions about the&nbsp;future</span></h1>
 <p style="margin: 0; max-width: 29em; font-size: 21px; line-height: 1.45">The Purple Tornado is a foresight and strategic intelligence consultancy. We’ve been immersed in the business of the future since 2006.</p>
@@ -198,5 +200,7 @@ summary:hover .t,details[open] .t{color:#7A1FD1}
 <script>
 var f=document.getElementById('note'),m=document.getElementById('fm');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thank you. Your note was sent, and we’ll write back soon.';}).catch(function(){m.textContent='Your note didn’t send. Please try again, or book a call instead.';}).finally(function(){m.hidden=false;b.disabled=false})});
 </script>
+<script>(function(){var b=document.querySelector(".topbar");function f(){b.classList.toggle("up",scrollY>8)}addEventListener("scroll",f,{passive:true});f()})();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "064fa453cfe94a21b4f959081d1b367a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
